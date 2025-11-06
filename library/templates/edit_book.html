@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Edit Book</title>
+  <style>
+    body { font-family: Arial; background-color: #f4f7fb; margin: 0; }
+    header { background: #007bff; color: white; text-align: center; padding: 15px; }
+    .container { width: 50%; margin: 40px auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px #ccc; }
+    label { display: block; margin-top: 10px; font-weight: bold; }
+    input { width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #ccc; border-radius: 5px; }
+    button { background: #28a745; color: white; border: none; padding: 10px 15px; margin-top: 20px; width: 100%; border-radius: 5px; }
+    button:hover { background: #218838; }
+  </style>
+</head>
+<body>
+  <header>Edit Book</header>
+
+  <div class="container">
+    <form method="POST">
+      {% csrf_token %}
+      <label>Title:</label>
+      <input type="text" name="title" value="{{ book.title }}" required>
+
+      <label>Author:</label>
+      <input type="text" name="author" value="{{ book.author }}" required>
+
+      <label>Category:</label>
+      <input type="text" name="category" value="{{ book.category }}" required>
+
+      <label>Quantity:</label>
+      <input type="number" name="quantity" value="{{ book.quantity }}" required>
+
+      <button type="submit">Save Changes</button>
+    </form>
+
+    <p><a href="{% url 'manage_books' %}">⬅ Back to Book List</a></p>
+  </div>
+</body>
+</html>

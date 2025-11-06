@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            color: #333;
+            line-height: 1.6;
+            background-color: #f4f7f6;
+            /* Clean, light background */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* 1. Login Card Container */
+        .login-container {
+            width: 100%;
+            max-width: 400px;
+            /* Slightly narrower than registration for simplicity */
+            padding: 40px;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            margin: 20px;
+        }
+
+        /* 2. Heading Style */
+        .login-container h2 {
+            text-align: center;
+            color: #007bff;
+            /* Primary Blue */
+            margin-bottom: 30px;
+            font-size: 1.8em;
+            border-bottom: 2px solid #e9ecef;
+            padding-bottom: 10px;
+        }
+
+        /* 3. Error Message (for form/credentials errors) */
+        .error-message {
+            color: #dc3545;
+            /* Red error color */
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        /* 4. Form Layout and Inputs */
+        form {
+            display: flex;
+            flex-direction: column;
+            /* Stack elements vertically */
+            gap: 20px;
+        }
+
+        .form-group {
+            text-align: left;
+            width: 100%;
+        }
+
+        label {
+            display: block;
+            /* Label takes full width above input */
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 8px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            box-sizing: border-box;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        input:focus {
+            border-color: #007bff;
+            outline: none;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.25);
+        }
+
+        /* 5. Submit Button Styling */
+        .submit-btn {
+            background-color: #007bff;
+            /* Primary Blue for Login */
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-top: 20px;
+            transition: background-color 0.3s, transform 0.2s;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        /* 6. Register Link */
+        .register-link {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 0.9em;
+        }
+
+        .register-link a {
+            color: #28a745;
+            /* Green for "Register" button to draw attention */
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+
+</head>
+
+<body>
+    <div class="login-container">
+        <h2>Login</h2>
+        {% if error %} <div class="error-message">{{error}}</div>
+        {% endif %}
+
+
+        <form action="{% url 'login' %}" method="post">
+            {% csrf_token%}
+
+            <div class="form-group">
+                <label for="username">username</label>
+                <input type="text" id="name" name="username">
+            </div>
+
+
+            <div class="form-group">
+                <label for="password">password</label>
+                <input type="password" id="password" name="password">
+            </div>
+
+
+            <input type="submit" class="submit-btn">
+
+
+            <div class="register-link">
+                Don't have an account? <a href="{% url 'register' %}">Create One Now</a>
+            </div>
+
+        </form>
+    </div>
+
+</body>
+
+</html>

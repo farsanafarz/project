@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2 style="text-align:center;">Borrow Requests</h2>
+<table border="1" cellpadding="8" style="margin:auto;">
+<tr><th>User</th><th>Book</th><th>Status</th><th>Action</th></tr>
+{% for r in requests %}
+<tr>
+    <td>{{ r.user.username }}</td>
+    <td>{{ r.book.title }}</td>
+    <td>{{ r.status }}</td>
+    <td>
+        {% if r.status == 'Pending' %}
+        <a href="{% url 'approve_request' r.id %}">✅ Approve</a> |
+        <a href="{% url 'reject_request' r.id %}">❌ Reject</a>
+        {% else %}
+        Done
+        {% endif %}
+    </td>
+</tr>
+{% endfor %}
+</table>
+    
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+    font-family: Arial,  sans-serif;
+    background: linear-gradient(to right,#4b79a1,#283e51);
+    color:#333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.register-container{
+    background-color: white;
+    padding: 30px 40px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.3);
+    width:100%;
+    max-width: 400px;
+}
+h2{
+    text-align: center;
+    color: #283e51;
+    margin-bottom: 20px;
+}
+label{
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+}
+input[type="text"],input[type="email"],input[type="password"]{
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+button{
+    width: 100%;
+    background-color: #283e51;
+    color:white;
+    border: none;
+    padding: 10px;
+    margin-top: 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+button:hover{
+    background-color: #4b79a1;
+}
+.login-link{
+    text-align: center;
+    margin-top: 15px;
+}
+.alert{
+    padding: 10px;
+    background-color: #f8d7da;
+    color: #842029;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <h2>Register</h2>
+        {% if messages %}
+            {% for message in messages %}
+               <div class="alert">{{message}}</div>
+            {% endfor %}
+        {% endif %}    
+        
+        <form action="" method="POST">
+            {% csrf_token %}
+            <label for="username"> Username</label>
+            <input type="text" name="username" id="username" required><br><br>
+            <label for="email">Email</label>
+            <input type="email" name="email" id="email" required><br><br>
+            <label for="phone">Phone Number</label>
+            <input type="text" name="phone" id="phone" required><br><br>
+            <label for="password">Password</label>
+            <input type="password" name="password" id="password" required><br><br>
+            <button type="submit">Register</button>
+        </form>
+
+        <div class="login-link">
+            <p>Already have an account?<a href="{% url 'login' %}">Login here</a></p>
+        </div>
+
+    </div>
+    
+</body>
+</html>

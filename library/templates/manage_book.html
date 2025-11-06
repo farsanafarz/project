@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Books</title>
+    <style>
+        table { width: 90%; margin: 20px auto; border-collapse: collapse; }
+        th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+        th { background: #007bff; color: white; }
+        a.button { background: #007bff; color: white; padding: 5px 10px; text-decoration: none; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <h2 style="text-align:center;">Manage Books</h2>
+    <div style="text-align:center;">
+        <a href="{% url 'add_book' %}" class="button">➕ Add Book</a>
+    </div>
+    <table>
+        <tr>
+            <th>Title</th><th>Author</th><th>Category</th><th>Quantity</th><th>Action</th>
+        </tr>
+        {% for b in books %}
+        <tr>
+            <td>{{ b.title }}</td>
+            <td>{{ b.author }}</td>
+            <td>{{ b.category }}</td>
+            <td>{{ b.quantity }}</td>
+            <td>
+                <a href="{% url 'edit_book' b.id %}" class="button">Edit</a>
+                <a href="{% url 'delete_book' b.id %}" class="button" style="background:red;"> Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5">No books found.</td></tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

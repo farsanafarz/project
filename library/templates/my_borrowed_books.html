@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Borrowed Books</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f7fb; padding: 20px; }
+        h2 { color: #007bff; text-align: center; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; background: white; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: center; }
+        th { background: #007bff; color: white; }
+        .btn { background: #007bff; color: white; padding: 6px 10px; border-radius: 4px; text-decoration: none; }
+        .btn:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+    <h2>📚 My Borrowed Books</h2>
+    <table>
+        <tr>
+            <th>Book Title</th>
+            <th>Author</th>
+            <th>Issue Date</th>
+            <th>Due Date</th>
+            <th>Fine</th>
+            <th>Action</th>
+        </tr>
+        {% for t in borrowed %}
+        <tr>
+            <td>{{ t.book.title }}</td>
+            <td>{{ t.book.author }}</td>
+            <td>{{ t.issue_date }}</td>
+            <td>{{ t.due_date }}</td>
+            <td>₹{{ t.fine_amount }}</td>
+            <td>
+                {% if not t.return_date %}
+                    <a href="{% url 'return_book' t.id %}" class="btn">Return</a>
+                {% else %}
+                    Returned
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6">No borrowed books yet.</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

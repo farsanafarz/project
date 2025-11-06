@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <style>
+        body { font-family: Arial; margin: 0; background-color: #f7f9fc; }
+        header { background: #007bff; color: white; padding: 15px; text-align: center; }
+        nav { background: #333; padding: 10px; }
+        nav a { color: white; text-decoration: none; margin-right: 20px; }
+        .cards { display: flex; justify-content: space-around; flex-wrap: wrap; margin: 20px; }
+        .card { background: white; padding: 20px; width: 220px; border-radius: 8px; box-shadow: 0 0 10px #ccc; text-align: center; }
+    </style>
+</head>
+<body>
+<header>
+    <h1>📚 Admin Dashboard</h1>
+</header>
+
+<nav>
+    <a href="{% url 'admin_dashboard' %}">🏠 AdminDashboard</a>
+    <a href="{% url 'manage_books' %}">📖 Manage Books</a>
+    <a href="{% url 'manage_users' %}">👥 Manage Users</a>
+    <a href="{% url 'manage_requests' %}">📝 Borrow Requests</a>
+    <a href="{% url 'send_notification' %}">🔔 Notifications</a>
+    <a href="{% url 'logout' %}" style="float:right;">🚪 Logout</a>
+</nav>
+
+<div class="cards">
+    <div class="card"><h2>{{ total_books }}</h2><p>Total Books</p></div>
+    <div class="card"><h2>{{ total_users }}</h2><p>Total Users</p></div>
+    <div class="card"><h2>{{ pending_requests }}</h2><p>Pending Requests</p></div>
+    <div class="card"><h2>{{ total_transactions }}</h2><p>Transactions</p></div>
+</div>
+
+</body>
+</html>
